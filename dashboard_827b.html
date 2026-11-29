@@ -40,25 +40,25 @@
   <!-- 온도 -->
   <div class="card">
     <div class="title">🌡️ 온 도 (℃)</div> 
-    <div class="item" id="n1_temp">🏠 --</div>
-    <div class="item" id="n2_temp">🏢 --</div>
-    <div class="item" id="n3_temp">🌴 --</div>
     <div class="item" id="g1_temp">🏢 --</div>
     <div class="item" id="g2_temp">🌞 --</div>
     <div class="item" id="g3_temp">🏢 --</div>
     <div class="item" id="g4_temp">🌷 --</div>
+    <div class="item" id="n1_temp">🏠 --</div>
+    <div class="item" id="n2_temp">🏢 --</div>
+    <div class="item" id="n3_temp">🌴 --</div>
   </div>
   
   <!-- 습도 -->
   <div class="card">
     <div class="title">💧 습 도 (%)</div>
-    <div class="item" id="n1_hum">🏠 --</div>
-    <div class="item" id="n2_hum">🏢 --</div>
-    <div class="item" id="n3_hum">🌴 --</div>
     <div class="item" id="g1_hum">🏢 --</div>
     <div class="item" id="g2_hum">🌞 --</div>
     <div class="item" id="g3_hum">🏢 --</div>
     <div class="item" id="g4_hum">🌷 --</div>
+    <div class="item" id="n1_hum">🏠 --</div>
+    <div class="item" id="n2_hum">🏢 --</div>
+    <div class="item" id="n3_hum">🌴 --</div>
   </div>
 
   <!-- 조명 -->
@@ -76,13 +76,13 @@
   <!-- 업로드 시간 -->
   <div class="card">
     <div class="title">⏰ uptime</div>
-    <div class="item" id="n1_timeupload">🏠 --</div>
-    <div class="item" id="n2_timeupload">🏢 --</div>
-    <div class="item" id="n3_timeupload">🌴 --</div>
     <div class="item" id="g1_timeupload">🏢 --</div>
     <div class="item" id="g2_timeupload">🌞 --</div>
     <div class="item" id="g3_timeupload">🏢 --</div>
     <div class="item" id="g4_timeupload">🌷 --</div>
+    <div class="item" id="n1_timeupload">🏠 --</div>
+    <div class="item" id="n2_timeupload">🏢 --</div>
+    <div class="item" id="n3_timeupload">🌴 --</div>
   </div>
 </div>
 
@@ -119,13 +119,14 @@ const CHANNELS = {
 // ========================================
 
 const DEVICES = [
-  { key: "n1", icon: "🏠" },
-  { key: "n2", icon: "🏢" },
-  { key: "n3", icon: "🌴" },
+ 
   { key: "g1", icon: "🏢" },
   { key: "g2", icon: "🌞" },
   { key: "g3", icon: "🏢" },
-  { key: "g4", icon: "🌷" } ];
+  { key: "g4", icon: "🌷" },
+  { key: "n1", icon: "🏠" },
+  { key: "n2", icon: "🏢" },
+  { key: "n3", icon: "🌴" }];
 
 // ========================================
 // 3. 채널 이름 저장 공간
