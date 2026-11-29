@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>827(v2026.11.20).변경</title>
+<title>828(v2026.11.20)</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 12px; background: #f7f7f9; }
   .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
@@ -28,7 +28,7 @@
 
 <body>
 
-<div class="label">(16)dashboard_827.new..</div>
+<div class="label">(16)dashboard_828_v261020.</div>
 
 <header>
   <div class="header-box"> <h1>📊실시간 측정치</h1>  </div>
@@ -40,53 +40,53 @@
   <!-- 온도 -->
   <div class="card">
     <div class="title">🌡️ 온 도 (℃)</div> 
-  
+    <div class="item" id="n1_temp">🏠 --</div>
+    <div class="item" id="n2_temp">🏢 --</div>
+    <div class="item" id="n3_temp">🌴 --</div>
+    <div class="item" id="n4_temp">🌷 --</div> 
     <div class="item" id="g1_temp">🏢 --</div>
     <div class="item" id="g2_temp">🌞 --</div>
     <div class="item" id="g3_temp">🏢 --</div>
     <div class="item" id="g4_temp">🌷 --</div>
-    <div class="item" id="n1_temp">🏠 --</div>
-    <div class="item" id="n2_temp">🏢 --</div>
-    <div class="item" id="n3_temp">🌴 --</div>
   </div>
 
   <!-- 조명 -->
   <div class="card">
     <div class="title">💡 조 명 (Lux)</div> 
-
-    <div class="item" id="g1_lux">🏢 --</div>
-    <div class="item" id="g2_lux">🌞 --</div>
-    <div class="item" id="g3_lux">🏢 --</div>
-    <div class="item" id="g4_lux">🌷 --</div> 
     <div class="item" id="n1_lux">🏠 --</div>
     <div class="item" id="n2_lux">🏢 --</div>
     <div class="item" id="n3_lux">🌴 --</div>
+    <div class="item" id="n4_lux">🌷 --</div>
+    <div class="item" id="g1_lux">🏢 --</div>
+    <div class="item" id="g2_lux">🌞 --</div>
+    <div class="item" id="g3_lux">🏢 --</div>
+    <div class="item" id="g4_lux">🌷 --</div>
   </div>
 
   <!-- 습도 -->
   <div class="card">
     <div class="title">💧 습 도 (%)</div>
-  
-    <div class="item" id="g1_hum">🏢 --</div>
-    <div class="item" id="g2_hum">🌞 --</div>
-    <div class="item" id="g3_hum">🏢 --</div>
-    <div class="item" id="g4_hum">🌷 --</div> 
     <div class="item" id="n1_hum">🏠 --</div>
     <div class="item" id="n2_hum">🏢 --</div>
     <div class="item" id="n3_hum">🌴 --</div>
+    <div class="item" id="n4_hum">🌷 --</div>
+    <div class="item" id="g1_hum">🏢 --</div>
+    <div class="item" id="g2_hum">🌞 --</div>
+    <div class="item" id="g3_hum">🏢 --</div>
+    <div class="item" id="g4_hum">🌷 --</div>
   </div>
 
   <!-- 업로드 시간 -->
   <div class="card">
     <div class="title">⏰ uptime</div>
-
+    <div class="item" id="n1_timeupload">🏠 --</div>
+    <div class="item" id="n2_timeupload">🏢 --</div>
+    <div class="item" id="n3_timeupload">🌴 --</div>
+    <div class="item" id="n4_timeupload">🌷 --</div>
     <div class="item" id="g1_timeupload">🏢 --</div>
     <div class="item" id="g2_timeupload">🌞 --</div>
     <div class="item" id="g3_timeupload">🏢 --</div>
     <div class="item" id="g4_timeupload">🌷 --</div>
-    <div class="item" id="n1_timeupload">🏠 --</div>
-    <div class="item" id="n2_timeupload">🏢 --</div>
-    <div class="item" id="n3_timeupload">🌴 --</div>
   </div>
 </div>
 
@@ -99,7 +99,7 @@
   </div>
 </header>
 
-<div class="label">dashboard_827.new.</div>
+<div class="label">dashboard_828.</div>
 <div class="label">(v2026.11.20)</div>
 
 <script>
@@ -116,6 +116,7 @@ const CHANNELS = {
   n1: { id: 3047574, read_key: "3ZULDVNI47LM2XUU" },
   n2: { id: 3047580, read_key: "589U5K9LQDG7MMZO" },
   n3: { id: 3047588, read_key: "7JQ621N43OOEKA13" },
+  n4: { id: 3047591, read_key: "WCREQ2P18WN27TUP" }
 };
 
 // ========================================
@@ -123,13 +124,14 @@ const CHANNELS = {
 // ========================================
 
 const DEVICES = [
+  { key: "n1", icon: "🏠" },
+  { key: "n2", icon: "🏢" },
+  { key: "n3", icon: "🌴" },
+  { key: "n4", icon: "🌷" },
   { key: "g1", icon: "🏢" },
   { key: "g2", icon: "🌞" },
   { key: "g3", icon: "🏢" },
-  { key: "g4", icon: "🌷" }
-  { key: "n1", icon: "🏠" },
-  { key: "n2", icon: "🏢" },
-  { key: "n3", icon: "🌴" },];
+  { key: "g4", icon: "🌷" } ];
 
 // ========================================
 // 3. 채널 이름 저장 공간
