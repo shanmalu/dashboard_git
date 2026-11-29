@@ -4,7 +4,6 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>828(v2026.11.20)</title>
-
 <style>
   body { font-family: system-ui, sans-serif; margin: 12px; background: #f7f7f9; }
   .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
@@ -29,23 +28,19 @@
 <div class="label">(16)dashboard_828_v261020.</div>
 
 <header>
-  <div class="header-box">
-    <h1>📊실시간 측정치</h1>  </div>
-  <div class="header-box">
-  <div class="clock">--:--:--</div>   </div>
+  <div class="header-box"> <h1>📊실시간 측정치</h1>  </div>
+  <div class="header-box"> <div class="clock">--:--:--</div> </div>
 </header>
 
 <div class="grid">
 
   <!-- 온도 -->
   <div class="card">
-    <div class="title">🌡️ 온 도 (℃)</div>
-
+    <div class="title">🌡️ 온 도 (℃)</div> 
     <div class="item" id="n1_temp">🏠 --</div>
     <div class="item" id="n2_temp">🏢 --</div>
     <div class="item" id="n3_temp">🌴 --</div>
-    <div class="item" id="n4_temp">🌷 --</div>
-
+    <div class="item" id="n4_temp">🌷 --</div> 
     <div class="item" id="g1_temp">🏢 --</div>
     <div class="item" id="g2_temp">🌞 --</div>
     <div class="item" id="g3_temp">🏢 --</div>
@@ -54,13 +49,11 @@
 
   <!-- 조명 -->
   <div class="card">
-    <div class="title">💡 조 명 (Lux)</div>
-
+    <div class="title">💡 조 명 (Lux)</div> 
     <div class="item" id="n1_lux">🏠 --</div>
     <div class="item" id="n2_lux">🏢 --</div>
     <div class="item" id="n3_lux">🌴 --</div>
     <div class="item" id="n4_lux">🌷 --</div>
-
     <div class="item" id="g1_lux">🏢 --</div>
     <div class="item" id="g2_lux">🌞 --</div>
     <div class="item" id="g3_lux">🏢 --</div>
@@ -70,12 +63,10 @@
   <!-- 습도 -->
   <div class="card">
     <div class="title">💧 습 도 (%)</div>
-
     <div class="item" id="n1_hum">🏠 --</div>
     <div class="item" id="n2_hum">🏢 --</div>
     <div class="item" id="n3_hum">🌴 --</div>
     <div class="item" id="n4_hum">🌷 --</div>
-
     <div class="item" id="g1_hum">🏢 --</div>
     <div class="item" id="g2_hum">🌞 --</div>
     <div class="item" id="g3_hum">🏢 --</div>
@@ -85,25 +76,22 @@
   <!-- 업로드 시간 -->
   <div class="card">
     <div class="title">⏰ uptime</div>
-
     <div class="item" id="n1_timeupload">🏠 --</div>
     <div class="item" id="n2_timeupload">🏢 --</div>
     <div class="item" id="n3_timeupload">🌴 --</div>
     <div class="item" id="n4_timeupload">🌷 --</div>
-
     <div class="item" id="g1_timeupload">🏢 --</div>
     <div class="item" id="g2_timeupload">🌞 --</div>
     <div class="item" id="g3_timeupload">🏢 --</div>
     <div class="item" id="g4_timeupload">🌷 --</div>
   </div>
-
 </div>
 
 <header>
   <div class="header-box">
     <div class="clock">--:--:--</div>
   </div>
-  <div class="header-box">
+  <div class="header-box"> 
     <h1>📊 실시간 측정치</h1>
   </div>
 </header>
@@ -118,7 +106,6 @@
 // ========================================
 
 const CHANNELS = {
-
   g1: { id: 3015582, read_key: "4KTWZ5HV3YTL7JE6" },
   g2: { id: 3016776, read_key: "0GYPNOPAHTLWY2FU" },
   g3: { id: 3018897, read_key: "8LPG5E9FMQBPMT95" },
