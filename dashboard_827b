@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>827b.new(v2026.11.20)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 12px; background: #f7f7f9; }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .card { background: white; border-radius: 14px; padding: 4px;
+    box-shadow: 0 6px 12px rgba(0,0,0,.06); text-align: center; }
+  .title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .item { font-size: 16px; margin: 2px; text-align: center; }
+  .timeupload { font-size: 14px; color: #444; margin: 2px 0; }
+  .label { color: #666; font-size: 14px; margin-bottom: 6px; text-align: center; }
+
+  header { display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;   
+    margin-bottom: 2px; }
+  .header-box { width: auto; }
+
+  h1 { font-size: 16px; margin: 2px; }
+  .clock {  font-size: 16px; color: #333; }
+</style>
+</head>
+
+<body>
+
+<div class="label">(16)dashboard_828_v261020.</div>
+
+<header>
+  <div class="header-box"> <h1>📊실시간 측정치</h1>  </div>
+  <div class="header-box"> <div class="clock">--:--:--</div> </div>
+</header>
+
+<div class="grid">
+
+  <!-- 온도 -->
+  <div class="card">
+    <div class="title">🌡️ 온 도 (℃)</div> 
+    <div class="item" id="n1_temp">🏠 --</div>
+    <div class="item" id="n2_temp">🏢 --</div>
+    <div class="item" id="n3_temp">🌴 --</div>
+    <div class="item" id="g1_temp">🏢 --</div>
+    <div class="item" id="g2_temp">🌞 --</div>
+    <div class="item" id="g3_temp">🏢 --</div>
+    <div class="item" id="g4_temp">🌷 --</div>
+  </div>
+
+  <!-- 조명 -->
+  <div class="card">
+    <div class="title">💡 조 명 (Lux)</div> 
+    <div class="item" id="n1_lux">🏠 --</div>
+    <div class="item" id="n2_lux">🏢 --</div>
+    <div class="item" id="n3_lux">🌴 --</div>
+    <div class="item" id="g1_lux">🏢 --</div>
+    <div class="item" id="g2_lux">🌞 --</div>
+    <div class="item" id="g3_lux">🏢 --</div>
+    <div class="item" id="g4_lux">🌷 --</div>
+  </div>
+
+  <!-- 습도 -->
+  <div class="card">
+    <div class="title">💧 습 도 (%)</div>
+    <div class="item" id="n1_hum">🏠 --</div>
+    <div class="item" id="n2_hum">🏢 --</div>
+    <div class="item" id="n3_hum">🌴 --</div>
+    <div class="item" id="g1_hum">🏢 --</div>
+    <div class="item" id="g2_hum">🌞 --</div>
+    <div class="item" id="g3_hum">🏢 --</div>
+    <div class="item" id="g4_hum">🌷 --</div>
+  </div>
+
+  <!-- 업로드 시간 -->
+  <div class="card">
+    <div class="title">⏰ uptime</div>
+    <div class="item" id="n1_timeupload">🏠 --</div>
+    <div class="item" id="n2_timeupload">🏢 --</div>
+    <div class="item" id="n3_timeupload">🌴 --</div>
+    <div class="item" id="g1_timeupload">🏢 --</div>
+    <div class="item" id="g2_timeupload">🌞 --</div>
+    <div class="item" id="g3_timeupload">🏢 --</div>
+    <div class="item" id="g4_timeupload">🌷 --</div>
+  </div>
+</div>
+
+<header>
+  <div class="header-box">
+    <div class="clock">--:--:--</div>
+  </div>
+  <div class="header-box"> 
+    <h1>📊 실시간 측정치</h1>
+  </div>
+</header>
+
+<div class="label">dashboard_827b.new</div>
+<div class="label">(v2026.11.20)</div>
+
+<script>
+
+// ========================================
+// 1. ThingSpeak 채널 설정
+// ========================================
+
+const CHANNELS = {
+  g1: { id: 3015582, read_key: "4KTWZ5HV3YTL7JE6" },
+  g2: { id: 3016776, read_key: "0GYPNOPAHTLWY2FU" },
+  g3: { id: 3018897, read_key: "8LPG5E9FMQBPMT95" },
+  g4: { id: 3020435, read_key: "DQW527FW43D0I249" },
+  n1: { id: 3047574, read_key: "3ZULDVNI47LM2XUU" },
+  n2: { id: 3047580, read_key: "589U5K9LQDG7MMZO" },
+  n3: { id: 3047588, read_key: "7JQ621N43OOEKA13" },
+};
+
+// ========================================
+// 2. 채널별 화면 표시 설정
+// ========================================
+
+const DEVICES = [
+  { key: "n1", icon: "🏠" },
+  { key: "n2", icon: "🏢" },
+  { key: "n3", icon: "🌴" },
+  { key: "g1", icon: "🏢" },
+  { key: "g2", icon: "🌞" },
+  { key: "g3", icon: "🏢" },
+  { key: "g4", icon: "🌷" } ];
+
+// ========================================
+// 3. 채널 이름 저장 공간
+// ========================================
+
+const CHANNEL_NAMES = {};
+
+// ========================================
+// 4. 공통 함수
+// ========================================
+
+function qsel(id) {
+  return document.getElementById(id);
+}
+
+function pad(n) { return n.toString().padStart(2, "0");}
+
+// ========================================
+// 5. 날짜 및 시간
+// ========================================
+
+function fmtDateTime(dateStr) {
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return "--";
+  const m = d.getMonth() + 1;
+  const day = d.getDate();
+  const h = pad(d.getHours());
+  const min = pad(d.getMinutes());
+  const s = pad(d.getSeconds());
+  return `${m}/${day}.${h}:${min}:${s}`;}
+
+function fmtClockTime() {
+  const d = new Date();
+  return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}. ` +
+         `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; }
+
+// ========================================
+// 6. ThingSpeak 채널 이름 최초 1회 로딩
+// ========================================
+
+async function loadChannelNames() {
+  const results = await Promise.allSettled(
+    DEVICES.map(async (device) => {
+      const ch = CHANNELS[device.key];
+      const url =
+        `https://api.thingspeak.com/channels/${ch.id}/feeds.json` +
+        `?results=1&metadata=true&api_key=${encodeURIComponent(ch.read_key)}`;
+      const res = await fetch(url);
+      if (!res.ok) { throw new Error(`HTTP ${res.status}`);  }
+      const data = await res.json();
+      if (!data.channel || !data.channel.name) {
+        throw new Error("채널 이름을 찾을 수 없습니다."); }
+      return { key: device.key, name: data.channel.name };
+    })
+  );
+
+  results.forEach((result, index) => {
+    const device = DEVICES[index];
+    if (result.status === "fulfilled") {
+      const {key, name} = result.value;
+      CHANNEL_NAMES[key] = name;
+      console.log("채널 이름 로딩 성공:", key, name);
+    } else {  console.error( "채널 이름 로딩 실패:",                      
+      device.key, result.reason );    }
+  });
+}
+
+// ========================================
+// 7. 최신 측정값 가져오기
+// ========================================
+
+async function fetchLast(ch) {
+  const url =
+    `https://api.thingspeak.com/channels/${ch.id}/feeds/last.json` +
+    `?api_key=${encodeURIComponent(ch.read_key)}`;
+
+  const res = await fetch(url);
+  if (!res.ok) { throw new Error(`HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  if (!data.created_at) {
+    throw new Error("측정 데이터가 없습니다.");  }
+  return data;
+}
+
+// ========================================
+// 8. 측정값 화면 표시
+// ========================================
+
+function displayValue(key, icon, name, type, value, unit) {
+  const element = qsel(`${key}_${type}`);
+  if (!element) return;
+  element.textContent = `${icon} ${name}: ${value} ${unit}`;}
+
+// ========================================
+// 9. 8개 채널 측정값 업데이트
+// ========================================
+
+async function update() {
+    const results = await Promise.allSettled(
+    DEVICES.map(async (device) => {
+      const feed = await fetchLast(CHANNELS[device.key]);
+      return { device, feed };  })  );
+
+  results.forEach((result, index) => {
+    if (result.status !== "fulfilled") {
+      console.error( "측정값 업데이트 실패:",
+        DEVICES[index].key,  result.reason  );
+      return;  }
+    const {device, feed} = result.value;
+    const key = device.key;
+    const icon = device.icon;
+
+    // ThingSpeak 채널 이름 사용
+    // 이름을 아직 가져오지 못했다면 임시 이름 사용
+
+    const name = CHANNEL_NAMES[key] || key;
+
+    // 온도 field2
+    const temp = Number(feed.field2);
+    displayValue( key, icon, name, "temp", Number.isFinite(temp) ? temp.toFixed(1) : "--", "℃"  );
+
+    // 조명 field1
+    const lux = Number(feed.field1);
+    displayValue( key, icon, name, "lux", Number.isFinite(lux) ? Math.round(lux) : "--", "Lx" );
+
+    // 습도 field3
+    const hum = Number(feed.field3);
+    displayValue( key, icon, name, "hum", Number.isFinite(hum) ? Math.round(hum) : "--", "%" );
+
+    // 업로드 시간
+    qsel(`${key}_timeupload`).textContent = `${icon} ${name}: ${fmtDateTime(feed.created_at)}`; });}
+
+// ========================================
+// 10. 실시간 시계
+// ========================================
+
+function tickClock() {
+  const time = fmtClockTime();
+  document.querySelectorAll(".clock").forEach(el => { el.textContent = time; });}
+
+tickClock();
+setInterval(tickClock, 1000);
+
+// ========================================
+// 11. 최초 실행
+// ========================================
+
+// 채널 이름 먼저 로딩
+// 이름 로딩이 끝난 뒤 측정값 업데이트 시작
+
+async function startDashboard() {
+  await loadChannelNames();
+  await update();
+  // 측정값만 10초마다 갱신
+  setInterval(update, 10000);}
+startDashboard();
+</script>
+
+</body>
+</html>
